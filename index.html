@@ -76,8 +76,6 @@ fieldset{border:0;margin:0;padding:0}
 .blank{font-size:clamp(25px,3.3vw,38px);font-weight:900;line-height:1.5}
 .blank u{display:inline-block;width:4.2em;border-bottom:4px solid var(--cy);text-decoration:none;height:1em;vertical-align:-.1em}
 .duo p+p{margin-top:16px}.duo li p{color:var(--ice)}.duo ul{display:grid;gap:18px}.duo li b{font-size:20px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;text-align:center;font-weight:700}
-.vs span{background:var(--cy);color:var(--night);border-radius:6px;padding:12px 8px;line-height:1.35}.vs span+span{background:#fff}
 footer{padding:26px 0 34px;color:var(--soft);font-size:15px}footer b{color:#fff;margin-right:18px}
 @media(max-width:760px){.parts,.two,.duo{grid-template-columns:minmax(0,1fr)}.top .btn{width:100%}.top>div{width:100%}}
 @media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}.rows>li{grid-template-columns:minmax(0,1fr);gap:2px}}
@@ -129,14 +127,14 @@ footer{padding:26px 0 34px;color:var(--soft);font-size:15px}footer b{color:#fff;
    <p>신청할 때 채워 주신 답을 큰 화면에 모아 놓고, AI 시대에 필요한 인재와 역량을 이야기합니다.</p>
    <p>함께 남겨 주신 질문과 고민은 연사가 미리 읽고 옵니다. 현장에서는 휴대폰으로 “나도 그래요”를 눌러 공감을 보탭니다.</p></div>
   <div><h3>2부에서: 2027 등불 켜기</h3><ul>
-   <li><b>밸런스 게임</b><p>AI를 안 쓰는 동료에게는?</p><div class="vs"><span>커피 한잔하며 계속 묻는다</span><span>날짜를 정해 기존 방식을 끝낸다</span></div></li>
    <li><b>막힌 곳 처방전</b><p>지난 살롱에서 나온 실제 고민에 테이블이 함께 처방을 씁니다.</p></li>
    <li><b>등불 켜기</b><p>각자 등불 3개를 걸어 2027년 중점 키워드를 정합니다.</p></li></ul></div>
  </div></div></section>
 <section class="apply" id="apply"><div class="in two">
  <div><h2>사전신청</h2>
   <dl><div><dt>일시</dt><dd>2026년 12월 29일(화) 17:00–21:00</dd></div>
-  <div><dt>장소</dt><dd>모두의연구소 강남캠퍼스<small>서울 강남구 강남대로 324, 역삼디오슈페리움 2층</small></dd></div></dl></div>
+  <div><dt>장소</dt><dd>모두의연구소 강남캠퍼스<small>서울 강남구 강남대로 324, 역삼디오슈페리움 2층</small></dd></div>
+  <div><dt>인원</dt><dd>선착순 50명<small>참석이 확정된 분께는 별도로 안내드릴 예정입니다.</small></dd></div></dl></div>
  <div>
   <form id="f" novalidate>
    <label for="name">이름<input type="text" id="name" name="name" autocomplete="name" maxlength="40"></label>
@@ -196,7 +194,7 @@ f.addEventListener('submit',e=>{
     if(r.status==='invalid')return fail('입력한 내용을 다시 확인해 주세요.');
     if(r.status==='duplicate')return fail('이미 신청된 이메일입니다. 다시 신청하지 않으셔도 됩니다.',$('email'));
     f.style.display='none';$('done').style.display='block';
-    $('dt').textContent=(live?'':'(미리보기, 저장되지 않음) ')+d.name+' 님, 12월 29일(화) '+(d.part==='2부'?'19:00':'17:00')+'에 모두의연구소 강남캠퍼스에서 뵙겠습니다.';
+    $('dt').textContent=(live?'':'(미리보기, 저장되지 않음) ')+d.name+' 님, 신청해 주셔서 감사합니다. 참석 인원은 선착순 50명이며, 참석이 확정된 분께는 별도로 안내드릴 예정입니다.';
     f.reset();$('done').focus();
   };
   if(!live)return setTimeout(()=>ok({status:'ok'}),300);
